@@ -1,0 +1,23 @@
+# Personal Claude settings — machine-specific permissions
+.claude/settings.local.json
+
+# Rendered previews are throwaway; sources and deliverable SVGs only.
+# Backstop, not a substitute for rendering into a temp dir.
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# draw.io backups and locks
+*.drawio.bkp
+*.drawio.dtmp
+.$*.drawio
+
+# Editor / OS noise
+.DS_Store
+.directory
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
