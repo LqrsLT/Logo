@@ -2,7 +2,7 @@
 description: Render a logo file at several sizes on dark and light, then look at it. Usage / preview [file]
 ---
 
-Render `$ARGUMENTS` — default: every `.svg` at the repo root — and **read the resulting
+Render `$ARGUMENTS` — default: every `.svg` in `dist/` — and **read the resulting
 PNGs**. Producing files is not the point; seeing the mark is.
 
 ```bash

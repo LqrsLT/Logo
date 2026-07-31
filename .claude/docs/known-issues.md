@@ -2,17 +2,17 @@
 
 ## Active / unresolved
 
-### `logo.svg` is an unclean export
+### `dist/logo-weave.svg` is an unclean export
 Carries the full draw.io source in `content="&lt;mxfile ..."`, `light-dark()` styling on
 all 12 paths, `pointer-events`, `stroke-miterlimit`, and a `<g>` wrapper per path. The
 `svg-lint` hook blocks edits to it until the payload and `light-dark()` are gone. Fixing
 it means a clean re-export (`/export-svg`), not a patch. Details in `assets.md`.
 
-### `logo.svg` clips the stroke
+### `dist/logo-weave.svg` clips the stroke
 `viewBox="-0.5 -0.5 207 212"`; the path bbox with its 3-unit stroke halo needs
 `-0.75 .. 206.20` horizontally and `-0.53 .. 211.01` vertically. So it loses 0.25 units
 on the left and 0.03 on top. Hairline, but real, and it will get worse if anyone nudges a
-curve outward. `logo-oneline.svg` has ~2 units of slack on all four sides and is fine.
+curve outward. `dist/logo-oneline.svg` has ~2 units of slack on all four sides and is fine.
 
 ### No light-background variant
 Every file hardcodes a white (or black) stroke. On the wrong background the mark is
@@ -52,6 +52,6 @@ PNG previews are throwaway. `.gitignore` catches `*.png` as a backstop, but writ
 `mktemp -d` in the first place so they never get near a commit.
 
 ### Two lineages, no sync
-`logo.drawio` (weave, 12 edges) and `logo-oneline.drawio` (one stroke) are the same shape
-in different coordinate spaces, maintained by hand. Changing one does not change the
-other, and nothing warns you.
+`src/logo-weave.drawio` (weave, 12 edges) and `src/logo-oneline.drawio` (one stroke) are
+the same shape in different coordinate spaces, maintained by hand. Changing one does not
+change the other, and nothing warns you.

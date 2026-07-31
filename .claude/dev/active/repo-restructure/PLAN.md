@@ -48,6 +48,6 @@ The stencil moves to `experiments/` so it cannot be mistaken for a source.
 
 ## Known drift, not fixed here
 
-`logo-oneline.svg` starts at `M 358 380`; `logo-oneline.drawio` now starts at `372,356`.
-The export predates the source edit, so the deliverable still has the narrower gap. That
-is a geometry decision for the user, not cleanup to do silently.
+`dist/logo-oneline.svg` starts at `M 358 380`; `src/logo-oneline.drawio` now starts at
+`372,356`. The export predates the source edit, so the deliverable still has the
+narrower gap. That is a geometry decision for the user, not cleanup to do silently.

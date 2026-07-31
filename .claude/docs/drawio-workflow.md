@@ -6,7 +6,11 @@ codec, and the stencil DSL. This file covers only what is specific to the Zelf m
 ## The round trip
 
 ```
-logo-oneline.drawio  ──edit waypoints──►  render check  ──►  hand-write SVG  ──►  logo-oneline.svg
+src/logo-oneline.drawio
+        │
+        │  edit waypoints ──► render check ──► hand-write SVG
+        ▼
+dist/logo-oneline.svg
 ```
 
 There is no export step in the middle for the one-line mark, and that is deliberate. A
@@ -23,7 +27,7 @@ the result is a file you can read in a diff. `/export-svg` walks through it.
 
 ## Editing waypoints
 
-`logo-oneline.drawio` holds one `<mxCell edge="1">` whose `<Array as="points">` is the
+`src/logo-oneline.drawio` holds one `<mxCell edge="1">` whose `<Array as="points">` is the
 whole drawing, in order. Editing it by hand is fine and often easier than the app — the
 app cannot express "move this waypoint 3 units left".
 
@@ -36,9 +40,10 @@ Two things to know:
 
 ## Keeping the two lineages in sync
 
-`logo.drawio` and `logo-oneline.drawio` are the same geometry in two different coordinate
-spaces — the one-line version is translated by roughly `+172, +215`. They are **not**
-generated from each other and there is no script that keeps them aligned.
+`src/logo-weave.drawio` and `src/logo-oneline.drawio` are the same geometry in two
+different coordinate spaces — the one-line version is translated by roughly `+172,
++215`. They are **not** generated from each other and there is no script that keeps them
+aligned.
 
 If a geometry change should land in both, do it twice and render both. If it should land
 in only one, say so in the commit message, because a reader will otherwise assume the
@@ -46,14 +51,14 @@ other one was forgotten.
 
 ## Where the weave gaps went
 
-The four crossing gaps in `logo.drawio` (between edges 5/6, 8/9, 9/10, 11/12) became
-short straight `L` segments in the one-line path. If you are restoring the weave in the
-one-line lineage, those `L` commands are where to cut it back apart — they are the only
-straight segments in an otherwise all-curve drawing, so they are easy to find.
+The four crossing gaps in `src/logo-weave.drawio` (between edges 5/6, 8/9, 9/10, 11/12)
+became short straight `L` segments in the one-line path. If you are restoring the weave
+in the one-line lineage, those `L` commands are where to cut it back apart — they are
+the only straight segments in an otherwise all-curve drawing, so they are easy to find.
 
 ## The stencil variant
 
-`logo-oneline-round.drawio` stores its geometry deflate+base64 inside
+`experiments/logo-oneline-round.drawio` stores its geometry deflate+base64 inside
 `shape=stencil(...)`. To change it: decode, edit the shape XML, re-encode, replace the
 blob. The codec and the shape DSL are both in the `drawio` skill. Round-tripping is
 exact, so a decode/encode with no edit must produce a byte-identical blob — check that

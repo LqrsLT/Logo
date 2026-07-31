@@ -26,7 +26,7 @@ confirming since it's the argument for that lineage existing.
 
 ## Steps
 
-- [ ] Render the size ladder for `logo.svg` and `logo-oneline.svg`
+- [ ] Render the size ladder for `dist/logo-weave.svg` and `dist/logo-oneline.svg`
 - [ ] Run the `logo-critic` agent on each
 - [ ] Record the smallest size at which each still reads, in `docs/brand.md` under a new
       "minimum size" heading

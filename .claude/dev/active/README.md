@@ -40,7 +40,8 @@ Active stage of `proposed/ → active/ → closed/`; see `../README.md`.
 <problem this solves, who asked>
 
 ## Lineage
-<weave (logo.drawio) or one-line (logo-oneline.drawio) — and does it need to land in both?>
+<weave (src/logo-weave.drawio) or one-line (src/logo-oneline.drawio) — and does it
+need to land in both?>
 
 ## Approach
 <the chosen design, in 3-10 bullets>

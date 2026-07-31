@@ -10,9 +10,17 @@ anything before reading it.
 
 ## Quick context
 
-- **Files:** five, all at the repo root. `.claude/docs/assets.md` says which one is
-  canonical for what. There is no build step, no package manager, no test suite.
-- **Two lineages:** the original (`logo.drawio`) draws the mark as **12 separate edges**
+- **Files:** five, split by role. `src/` is what you edit, `dist/` is what ships,
+  `experiments/` is neither yet. `.claude/docs/assets.md` says which one is canonical for
+  what. There is no build step, no package manager, no test suite.
+
+  ```
+  src/          logo-weave.drawio, logo-oneline.drawio
+  dist/         logo-weave.svg, logo-oneline.svg
+  experiments/  logo-oneline-round.drawio
+  ```
+
+- **Two lineages:** the original (`logo-weave.*`) draws the mark as **12 separate edges**
   with deliberate gaps at the crossings, so the strokes read as woven over-and-under. The
   one-line lineage (`logo-oneline.*`) draws the same shape as **one unbroken stroke**,
   which trades the weave illusion for a single continuous line. Both are live. Neither has
@@ -53,7 +61,8 @@ anything before reading it.
    no `pointer-events`, no 8-decimal coordinates. The `svg-lint` hook blocks the first
    two. See `.claude/rules/svg.md`.
 5. **The viewBox must contain the stroke.** A 6-unit stroke overhangs its path by 3 units
-   per side. `logo.svg` gets this wrong today — see `.claude/docs/known-issues.md`.
+   per side. `dist/logo-weave.svg` gets this wrong today — see
+   `.claude/docs/known-issues.md`.
 6. **No new tools or dependencies.** `rsvg-convert` + `magick` + `xmllint` + `python3` is
    the whole kit. Don't reach for svgo, Inkscape, or an npm package.
 7. **Write plans to disk.** Anything beyond a one-shot edit gets a

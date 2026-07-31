@@ -11,8 +11,8 @@ A variant that violates the mark's intent is worse than no variant.
 ## Steps
 
 1. **Ask which lineage** it derives from, if not obvious from context: the weave
-   (`logo.drawio`, 12 edges) or the one-line (`logo-oneline.drawio`, single stroke). They
-   do not sync, so this is a real fork.
+   (`src/logo-weave.drawio`, 12 edges) or the one-line (`src/logo-oneline.drawio`,
+   single stroke). They do not sync, so this is a real fork.
 
 2. **Branch.** `git checkout -b variant/$ARGUMENTS` off `master` (`rules/git.md` G6).
 
@@ -24,8 +24,8 @@ A variant that violates the mark's intent is worse than no variant.
    - What would make it good enough to replace an existing file, versus sit alongside it?
 
 4. **Copy the source**, don't start from the SVG:
-   `cp logo-oneline.drawio logo-$ARGUMENTS.drawio`. Change the `<diagram id>` so the two
-   files don't collide when opened together.
+   `cp src/logo-oneline.drawio src/logo-$ARGUMENTS.drawio`. Change the `<diagram id>` so
+   the two files don't collide when opened together.
 
 5. **Iterate**: edit the `.drawio`, `/export-svg`, `/preview`, look, adjust. Commit each
    step that produces a visibly different result (`rules/git.md` G7 — say what changed
@@ -37,5 +37,6 @@ A variant that violates the mark's intent is worse than no variant.
 
 ## Naming
 
-`logo-<lineage>-<variant>.{drawio,svg}` at the repo root, matching the existing flat
-layout. No subdirectories — there are five files, a hierarchy would be worse.
+`logo-<lineage>-<variant>.drawio` in `src/`, and its export as
+`logo-<lineage>-<variant>.svg` in `dist/`. A variant that isn't meant to ship yet stays in
+`experiments/` until it is. Role decides the folder; the filename carries the lineage.

@@ -10,8 +10,8 @@ detail to change it without breaking it.
 
 ## The four anchors
 
-All coordinates below are the `logo-oneline` space (`logo.drawio` is the same shape
-translated by roughly `-172, -215`).
+All coordinates below are the `logo-oneline` space (`src/logo-weave.drawio` is the same
+shape translated by roughly `-172, -215`).
 
 ```
    TL (200,250) ─────────────── TR (346,247)
@@ -25,7 +25,7 @@ each anchor several times; that repetition is what makes it a knot rather than a
 
 ## The path, segment by segment
 
-`logo-oneline.svg` is one `<path>`. Read it as five passes:
+`dist/logo-oneline.svg` is one `<path>`. Read it as five passes:
 
 | Pass | Commands | What it draws |
 | --- | --- | --- |
@@ -39,10 +39,11 @@ then the second diagonal, TL↔BR, in the same shape, with three more `L` crossi
 final `Q 311,378 346,393` landing back at BR.
 
 **The `L` commands are the weave crossings.** They are the only straight segments in an
-otherwise all-curve drawing, which makes them trivial to find. In `logo.drawio` those
-same four places are *gaps* between separate edges — the line stops, skips, and resumes,
-so it reads as passing behind. Converting between lineages is exactly the operation of
-turning those four `L` segments into breaks, or back.
+otherwise all-curve drawing, which makes them trivial to find. In
+`src/logo-weave.drawio` those same four places are *gaps* between separate edges — the
+line stops, skips, and resumes, so it reads as passing behind. Converting between
+lineages is exactly the operation of turning those four `L` segments into breaks, or
+back.
 
 ## Ring arcs bulge outward
 
@@ -69,7 +70,7 @@ Each `Q` consumes two waypoints: control, then endpoint. So the waypoint list mu
 an **odd** count between `s` and `t` for the chain to end cleanly on `t`. If your
 converted path ends one point short or overshoots, that parity is why.
 
-`logo-oneline.drawio` densifies its waypoints heavily — ~90 points where the SVG uses
+`src/logo-oneline.drawio` densifies its waypoints heavily — ~90 points where the SVG uses
 ~20 `Q` commands — because the app resamples a curve when you drag it. Consecutive
 duplicate points (e.g. `346,247` twice in a row) are resampling artifacts marking an
 anchor; they are safe to collapse when hand-writing the SVG, and that is where most of

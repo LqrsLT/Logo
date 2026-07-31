@@ -27,7 +27,7 @@ Read `.claude/skills/logo-geometry/SKILL.md` for the waypoint→path mapping and
 
 4. **Write the file.** One root `<svg>`, one `<path>` per continuous stroke, explicit
    `fill="none"`, explicit stroke colour, `stroke-linecap="round"`,
-   `stroke-linejoin="round"`. Nothing else. `logo-oneline.svg` is the reference shape.
+   `stroke-linejoin="round"`. Nothing else. `dist/logo-oneline.svg` is the reference shape.
 
 5. **Verify.** Run `/preview` on the result and compare against a render of the existing
    SVG for that lineage, if there is one. The two should be indistinguishable unless the
@@ -35,9 +35,9 @@ Read `.claude/skills/logo-geometry/SKILL.md` for the waypoint→path mapping and
 
 ## Multi-edge sources
 
-`logo.drawio` is 12 separate edges with deliberate gaps at the weave crossings. Keep them
-as 12 `<path>` elements — merging them into one path destroys the over-under illusion
-(`rules/svg.md` S7). Compute one viewBox covering all of them.
+`src/logo-weave.drawio` is 12 separate edges with deliberate gaps at the weave
+crossings. Keep them as 12 `<path>` elements — merging them into one path destroys the
+over-under illusion (`rules/svg.md` S7). Compute one viewBox covering all of them.
 
 ## Before you claim it's done
 

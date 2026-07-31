@@ -15,8 +15,9 @@ draw.io `content="&lt;mxfile"` payload · `light-dark()` in a style attribute.
 **Warns:** ink touching the canvas edge, i.e. the `viewBox` is clipping the stroke. Passed
 back as context rather than a block, since full-bleed is occasionally intentional.
 
-`logo.svg` currently trips both blocking checks — see `docs/known-issues.md`. That is
-deliberate: the file is not shippable and edits to it should stop until it's cleaned.
+`dist/logo-weave.svg` currently trips both blocking checks — see `docs/known-issues.md`.
+That is deliberate: the file is not shippable and edits to it should stop until it's
+cleaned.
 
 ## Adding a project-local hook
 

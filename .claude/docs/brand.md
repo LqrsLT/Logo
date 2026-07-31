@@ -43,14 +43,14 @@ construction, and the small irregularities are part of the drawing.
 
 ## The weave
 
-The petal strokes cross each other at four points near the centre. In `logo.drawio` the
-mark is **12 separate edges** with deliberate gaps at those crossings, so the eye fills
-in a continuous line passing *behind* the crossing stroke.
+The petal strokes cross each other at four points near the centre. In
+`src/logo-weave.drawio` the mark is **12 separate edges** with deliberate gaps at those
+crossings, so the eye fills in a continuous line passing *behind* the crossing stroke.
 
 In the one-line lineage those four gaps were filled with short straight `L` segments to
 make the mark a single unbroken stroke. That is a real trade, not a cleanup:
 
-| | weave (`logo.drawio`) | one-line (`logo-oneline.*`) |
+| | weave (`logo-weave.*`) | one-line (`logo-oneline.*`) |
 | --- | --- | --- |
 | Depth / over-under illusion | yes | lost — every crossing is a flat junction |
 | Draws as one continuous motion | no, 12 pieces | yes |
@@ -68,9 +68,9 @@ The mark is monochrome. Every current file strokes `#FFFFFF`, i.e. it is drawn t
 a dark background. There is no light-background variant yet, and no `currentColor`
 version.
 
-`logo.svg` additionally carries draw.io's `light-dark()` theme hack, which silently
-inverts the stroke to near-black under a dark OS theme. That is an export artifact, not a
-design decision — see `known-issues.md`.
+`dist/logo-weave.svg` additionally carries draw.io's `light-dark()` theme hack, which
+silently inverts the stroke to near-black under a dark OS theme. That is an export
+artifact, not a design decision — see `known-issues.md`.
 
 ## Open questions
 
