@@ -1,16 +1,14 @@
 <mxfile host="65bd71144e">
     <diagram id="zelfLogoOneLine01" name="Logo">
-        <mxGraphModel dx="1098" dy="439" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="627" dy="251" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
                 <mxCell id="2" value="" style="endArrow=none;html=1;curved=1;rounded=0;strokeWidth=6;strokeColor=#000000;lineCap=round;lineJoin=round;fontSize=20;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;connectable=1;" parent="1" edge="1">
                     <mxGeometry width="50" height="50" relative="1" as="geometry">
-                        <mxPoint x="358" y="380" as="sourcePoint"/>
+                        <mxPoint x="372" y="356" as="sourcePoint"/>
                         <mxPoint x="346" y="393" as="targetPoint"/>
                         <Array as="points">
-                            <mxPoint x="363.71" y="372"/>
-                            <mxPoint x="371.39" y="355.14"/>
                             <mxPoint x="375.31" y="337.43"/>
                             <mxPoint x="375.47" y="318.86"/>
                             <mxPoint x="371.88" y="299.43"/>
