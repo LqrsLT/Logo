@@ -47,7 +47,16 @@ geometry made exact, not a redesign.
 
 `src/logo-oneline-arc.py` (python3, already in the tool kit — no new dependency). The mark
 is six numbers; the derived arc radii must not be hand-maintained, which is how the
-geometry drifted in the first place. Run it to regenerate `dist/logo-oneline-arc.svg`.
+geometry drifted in the first place.
+
+**Interactive, not flag-driven.** Every knob is a prompt: ring radius, gap, petal bow,
+stroke width, colour, SVG px size, output path, and optionally a PNG set. Enter takes the
+default. A non-interactive run (no tty) takes every default silently, so
+`python3 src/logo-oneline-arc.py </dev/null` still reproduces the committed deliverable
+byte for byte.
+
+PNG rendering shells out to `rsvg-convert` and defaults to `$TMPDIR/zelf-logo`, outside
+the repo, because renders must never be committed.
 
 This is the repo's first generated asset. `CLAUDE.md` says "no build step" — accepted as
 changed, deliberately, for this file only.
@@ -79,6 +88,8 @@ changed, deliberately, for this file only.
   lineages keep the irregular drawing; this one does not.
 - **Gap anchored at BR**, opening counter-clockwise up the right side — same placement and
   same handedness as the original, only wider.
+- **Prompts over CLI flags**, on request. Costs scriptability, which the tty fallback
+  buys back: no tty means all defaults, so the deliverable still regenerates in a pipe.
 
 ## Rejected
 

@@ -57,20 +57,43 @@ re-exporting and cleaning, not patching in place — see `/export-svg`.
 ### `src/logo-oneline-arc.py` → `dist/logo-oneline-arc.svg` — the generated one
 
 The only asset in the repo with a build step, and the only one whose geometry is exact.
-Six constants at the top of the script — centre, ring radius, gap angle, petal sagitta,
-stroke, colour — produce a path where **every segment is an `A` arc**. No Béziers, no
-straight line, no kinks.
+Every segment of its path is an **`A` arc** — no Béziers, no straight line, no kinks.
+
+It is an interactive prompt, not a flag-driven script. Run it and press Enter through the
+questions you don't care about:
 
 ```bash
-python3 src/logo-oneline-arc.py > dist/logo-oneline-arc.svg
+python3 src/logo-oneline-arc.py
 ```
+
+| Prompt | Default | What it moves |
+| --- | --- | --- |
+| Ring radius | `103` | size of the circle everything hangs off |
+| Ring gap in degrees | `28` | the opening at the lower right |
+| Petal bow off the chord | `22` | how fat the X's lenses are |
+| Stroke width | `6` | line weight |
+| Stroke colour | `#FFFFFF` | any CSS colour |
+| SVG width and height in px | natural | display size; the viewBox stays geometric |
+| SVG output path | `dist/logo-oneline-arc.svg` | where the deliverable lands |
+| Render PNGs too? | `n` | opens three more prompts |
+| PNG directory | `$TMPDIR/zelf-logo` | **leave it outside the repo** |
+| PNG sizes | `32,64,128,256,512,1024` | comma-separated widths |
+| PNG background | `none` | `none` is transparent |
+
+PNGs shell out to `rsvg-convert`. They are previews, and G8 says renders do not enter the
+repo — the default directory is deliberately outside it, and `.gitignore` catching `*.png`
+is a backstop, not permission.
+
+Non-interactive runs (no tty: pipes, CI, a hook) take every default silently and write the
+deliverable. So `python3 src/logo-oneline-arc.py </dev/null` regenerates
+`dist/logo-oneline-arc.svg` byte-identically.
 
 It exists because draw.io cannot draw a circle. A `curved=1` edge interpolates quadratic
 Béziers through waypoints, so the two hand-drawn lineages have a lumpy ring, uneven petal
 tension, and (in the one-line case) four straight `L` segments where the weave crossings
 used to be. None of that is fixable by moving waypoints.
 
-Ring gap is 28°, noticeably wider than the ~10° the other lineages carry.
+Shipped gap is 28°, noticeably wider than the ~10° the other lineages carry.
 
 ### `experiments/logo-oneline-round.drawio` — the stencil experiment
 
