@@ -79,6 +79,13 @@ version makes that construction exact:
 - it is still one unbroken stroke: the traversal is an Eulerian path whose only two
   loose ends are the ends of the gap
 
+**Draw order matters, and it is not free.** Each lens is two arcs between the same pair of
+anchors, so the path can leave along either side. It leaves on the side *away* from where
+the previous stroke ended and returns along the near side, which means a `stroke-dasharray`
+draw-on animation reads as one continuous motion. Take the other side and the line visibly
+doubles back on itself at each crossing. This is set by the sweep flag on the four petal
+arcs; flipping it changes nothing about how the mark looks, only how it animates.
+
 What it gives up is the hand-drawn quality. The irregularity described above is real and
 was possibly deliberate; the arc version regularises all of it, on request. The older
 lineages keep the irregular drawing — that is why they were not overwritten.

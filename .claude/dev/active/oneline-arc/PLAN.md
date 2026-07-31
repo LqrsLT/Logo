@@ -107,6 +107,9 @@ rule 6 has been amended to record the exception rather than left contradicting t
 - **No SVG size prompt.** It was redundant with the radius: natural size is
   `2 × (radius + stroke/2 + 1)` and the viewBox is geometric, so the file already scales.
   Added by over-reading an earlier "size" request, removed once challenged.
+- **Petal sweep flag is 0, not 1.** Each lens now leaves on its far side and returns on
+  the near one, so a draw-on animation continues the previous stroke instead of doubling
+  back at the crossings. Rendering is unchanged; only traversal order moves.
 
 ## Rejected
 
@@ -124,6 +127,9 @@ rule 6 has been amended to record the exception rather than left contradicting t
   stroke is contained (S5).
 - Rendered on `#121212` and on white (stroke swapped to `#121212` for the light check).
   Ring is a true circle, X is symmetric, no kinks anywhere.
+- Draw order checked by rendering `stroke-dasharray` frames at the quarter points, not by
+  reading the `d` string. Both lenses leave on the far side. Flipping the sweep flag moved
+  625 of 262144 pixels at 512 px, all sub-pixel antialiasing, so the shape is untouched.
 - 64 px and 32 px hold. **16 px muds** — the centre lens collapses into a blob. Same
   failure as the existing lineages, not a regression, still unsolved.
 

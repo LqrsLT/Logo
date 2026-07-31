@@ -203,8 +203,12 @@ CSS_COLORS = frozenset(
     ]
 )
 
-HEX_COLOR = re.compile(r"#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})\Z", re.IGNORECASE)
-FUNC_COLOR = re.compile(r"(?:rgb|rgba|hsl|hsla)\(\s*[0-9a-z.,%\s/+-]+\)\Z", re.IGNORECASE)
+HEX_COLOR = re.compile(
+    r"#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})\Z", re.IGNORECASE
+)
+FUNC_COLOR = re.compile(
+    r"(?:rgb|rgba|hsl|hsla)\(\s*[0-9a-z.,%\s/+-]+\)\Z", re.IGNORECASE
+)
 DEFAULT_SIZES = "32,64,128,256,512,1024"
 
 console = Console()
@@ -235,19 +239,19 @@ def build(ring, gap, sagitta, stroke, color):
     def arc(radius, sweep, point):
         return f"A {radius:.2f} {radius:.2f} 0 0 {sweep} {point[0]:.2f} {point[1]:.2f}"
 
-    # An Eulerian path, so the mark draws in one motion. Reorder these and it
-    # stops being a single unbroken stroke.
+    # An Eulerian path, so the mark draws in one motion. Each lens leaves on its
+    # far side and returns on its near one, so a draw-on animation never doubles back.
     d = " ".join(
         [
             f"M {tail[0]:.2f} {tail[1]:.2f}",
             arc(ring, 0, tr),  # ring, right stub, from the free tail up to TR
             arc(ring, 0, tl),  # ring, top
             arc(ring, 0, bl),  # ring, left
-            arc(petal, 1, tr),  # petal BL->TR, bowing out to the lower right
-            arc(petal, 1, bl),  # petal TR->BL, bowing out to the upper left
+            arc(petal, 0, tr),  # petal BL->TR, bowing out to the lower right
+            arc(petal, 0, bl),  # petal TR->BL, bowing out to the upper left
             arc(ring, 0, br),  # ring, bottom, closes onto BR
-            arc(petal, 1, tl),  # petal BR->TL, bowing out to the upper right
-            arc(petal, 1, br),  # petal TL->BR, bowing out to the lower left
+            arc(petal, 0, tl),  # petal BR->TL, bowing out to the upper right
+            arc(petal, 0, br),  # petal TL->BR, bowing out to the lower left
         ]
     )
 
