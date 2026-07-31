@@ -1,6 +1,6 @@
 # Asset inventory
 
-Five files in three folders. Two lineages, three roles: **source** (edit here),
+Seven files in three folders. Three lineages, three roles: **source** (edit here),
 **deliverable** (ship this), **experiment** (neither yet).
 
 | File | Lineage | Role | Structure | Stroke |
@@ -9,6 +9,8 @@ Five files in three folders. Two lineages, three roles: **source** (edit here),
 | `dist/logo-weave.svg` | weave | deliverable **(dirty)** | 12 `<g><path>` pairs | `#ffffff` + `light-dark()` |
 | `src/logo-oneline.drawio` | one-line | source | 1 edge, ~90 waypoints, `curved=1` | `#000000`, 6 |
 | `dist/logo-oneline.svg` | one-line | deliverable **(clean)** | 1 `<path>` | `#FFFFFF`, 6 |
+| `src/logo-oneline-arc.py` | arc | source **(generator)** | python3, 6 parameters | `#FFFFFF`, 6 |
+| `dist/logo-oneline-arc.svg` | arc | deliverable **(clean, generated)** | 1 `<path>`, 9 `A` commands | `#FFFFFF`, 6 |
 | `experiments/logo-oneline-round.drawio` | one-line | experiment | 1 stencil vertex | `#000000`, 6 |
 
 ## Which one to touch
@@ -17,8 +19,11 @@ Five files in three folders. Two lineages, three roles: **source** (edit here),
   clean.
 - **Changing the one-line mark's geometry** → `src/logo-oneline.drawio`. It is the
   readable source: waypoints as plain `<mxPoint>` elements you can edit by hand.
-- **Shipping something today** → `dist/logo-oneline.svg`. It is the only file that is
-  clean, correct, and safe to embed.
+- **Changing the arc mark's geometry** → the constants at the top of
+  `src/logo-oneline-arc.py`, then regenerate. Never hand-edit
+  `dist/logo-oneline-arc.svg`; the arc radii are derived and will drift.
+- **Shipping something today** → `dist/logo-oneline.svg` or `dist/logo-oneline-arc.svg`.
+  Both are clean, correct, and safe to embed.
 - **Never hand-edit `dist/logo-weave.svg` geometry.** It is a raw draw.io export
   carrying the entire source document in a `content=` attribute. Edit the `.drawio` and
   re-export.
@@ -49,6 +54,24 @@ A straight draw.io export. Problems, in order of severity:
 The `svg-lint` hook blocks 1 and 2 on any edit to this file. Fixing it properly means
 re-exporting and cleaning, not patching in place — see `/export-svg`.
 
+### `src/logo-oneline-arc.py` → `dist/logo-oneline-arc.svg` — the generated one
+
+The only asset in the repo with a build step, and the only one whose geometry is exact.
+Six constants at the top of the script — centre, ring radius, gap angle, petal sagitta,
+stroke, colour — produce a path where **every segment is an `A` arc**. No Béziers, no
+straight line, no kinks.
+
+```bash
+python3 src/logo-oneline-arc.py > dist/logo-oneline-arc.svg
+```
+
+It exists because draw.io cannot draw a circle. A `curved=1` edge interpolates quadratic
+Béziers through waypoints, so the two hand-drawn lineages have a lumpy ring, uneven petal
+tension, and (in the one-line case) four straight `L` segments where the weave crossings
+used to be. None of that is fixable by moving waypoints.
+
+Ring gap is 28°, noticeably wider than the ~10° the other lineages carry.
+
 ### `experiments/logo-oneline-round.drawio` — the stencil experiment
 
 The same one-line geometry re-encoded as a `shape=stencil(...)` vertex: one resizable
@@ -59,6 +82,10 @@ or edit it. The `drawio` skill has the codec.
 Its `strokeColor` is currently `#000000` while `src/logo-oneline.drawio` is also `#000000` —
 both differ from the `#FFFFFF` the SVGs ship. Colour lives in whatever consumes the
 stencil, so this matters less here than it would in a deliverable.
+
+Superseded in practice by the arc lineage: the stencil is a blob with no handles, so it
+cannot be edited at all, and it carries the same lumpy geometry as its parent. Decode it
+with the `drawio` skill's codec if you need to read it.
 
 ## What does not exist yet
 

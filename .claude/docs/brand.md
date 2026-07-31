@@ -62,6 +62,31 @@ Neither has been picked. The one-line version exists because a single continuous
 is what you want for draw-on animation and for single-tool-path output; the weave
 version is the better-looking static mark.
 
+## The arc lineage
+
+`src/logo-oneline-arc.py` → `dist/logo-oneline-arc.svg` is a third construction, added
+after the hand-drawn ring was judged too lumpy to read as a ring.
+
+It is not a redesign. The four anchors in the existing files already sat on a circle —
+all four are ~103 units from `(273,320.5)`, at exactly 45°, 135°, 225°, 315°. The arc
+version makes that construction exact:
+
+- the ring is **one circle**, `R = 103`, opened by a **28° gap** at the lower right
+- each diagonal is a **diameter**, so the petals are four circular arcs of radius ~255,
+  two per diagonal, bowing 22 units off their chord
+- **every segment is an SVG `A`.** No `Q`, no `L` — the four straight kinks the one-line
+  lineage inherited from the weave crossings are gone
+- it is still one unbroken stroke: the traversal is an Eulerian path whose only two
+  loose ends are the ends of the gap
+
+What it gives up is the hand-drawn quality. The irregularity described above is real and
+was possibly deliberate; the arc version regularises all of it, on request. The older
+lineages keep the irregular drawing — that is why they were not overwritten.
+
+Also: **draw.io cannot express this mark.** A `curved=1` edge interpolates quadratic
+Béziers through waypoints, so a true circle is unreachable there no matter where the
+waypoints go. This lineage is generated, and there is no `.drawio` for it.
+
 ## Color
 
 The mark is monochrome. Every current file strokes `#FFFFFF`, i.e. it is drawn to sit on
@@ -76,9 +101,11 @@ artifact, not a design decision — see `known-issues.md`.
 
 These are genuinely undecided. Don't resolve them unilaterally.
 
-- **Weave or one-line?** Both lineages are maintained. No winner declared.
+- **Weave, one-line, or arc?** All three lineages are maintained. No winner declared.
+  The arc version is the cleanest drawing; the weave is still the only one with depth.
 - **Light-background variant.** Nothing exists for white/light surfaces.
-- **Does it hold at favicon size?** Not tested at 16 px. The centre crossings are the
-  risk — they may mud into a blob.
+- **Does it hold at favicon size?** No. The arc version was rendered at 16 px and the
+  centre lens muds into a blob, as predicted. 32 px is the floor for all three lineages.
+  A favicon needs a simplified mark, not a tuning pass.
 - **Wordmark.** There is none. The mark is standalone.
 - **Clear space and minimum size.** Undefined.
