@@ -10,13 +10,13 @@ anything before reading it.
 
 ## Quick context
 
-- **Files:** five, split by role. `src/` is what you edit, `dist/` is what ships,
+- **Files:** seven, split by role. `src/` is what you edit, `dist/` is what ships,
   `experiments/` is neither yet. `.claude/docs/assets.md` says which one is canonical for
-  what. There is no build step, no package manager, no test suite.
+  what. There is no test suite. One asset is generated; everything else is hand-drawn.
 
   ```
-  src/          logo-weave.drawio, logo-oneline.drawio
-  dist/         logo-weave.svg, logo-oneline.svg
+  src/          logo-weave.drawio, logo-oneline.drawio, logo-oneline-arc.py
+  dist/         logo-weave.svg, logo-oneline.svg, logo-oneline-arc.svg
   experiments/  logo-oneline-round.drawio
   ```
 
@@ -65,6 +65,11 @@ anything before reading it.
    `.claude/docs/known-issues.md`.
 6. **No new tools or dependencies.** `rsvg-convert` + `magick` + `xmllint` + `python3` is
    the whole kit. Don't reach for svgo, Inkscape, or an npm package.
+
+   One exception, granted deliberately: `src/logo-oneline-arc.py` uses `rich` for its
+   prompts, pinned in `requirements.txt` and installed into a gitignored `.venv/`. It is
+   the only file in the repo with a dependency, and the only one with a build step. That
+   exception does not generalise — ask before adding a second.
 7. **Write plans to disk.** Anything beyond a one-shot edit gets a
    `.claude/dev/active/<slug>/PLAN.md` before work starts, so it's reviewable in an
    editor rather than trapped in chat. Lifecycle in `.claude/dev/README.md`.

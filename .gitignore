@@ -21,4 +21,7 @@
 *.swo
 *.bak
 *.tmp
-*.png
+
+# Python venv for src/logo-oneline-arc.py; rebuild it from requirements.txt
+.venv/
+__pycache__/

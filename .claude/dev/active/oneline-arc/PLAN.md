@@ -49,17 +49,20 @@ geometry made exact, not a redesign.
 is six numbers; the derived arc radii must not be hand-maintained, which is how the
 geometry drifted in the first place.
 
-**Interactive, not flag-driven.** Every knob is a prompt: ring radius, gap, petal bow,
-stroke width, colour, SVG px size, output path, and optionally a PNG set. Enter takes the
-default. A non-interactive run (no tty) takes every default silently, so
-`python3 src/logo-oneline-arc.py </dev/null` still reproduces the committed deliverable
-byte for byte.
+**Interactive, not flag-driven.** Every knob is a prompt, each introduced by a `rich`
+panel explaining what it moves: ring radius, gap, petal bow, stroke width, colour, file
+name, and optionally a PNG set. Enter takes the default. A non-interactive run (no tty)
+takes every default silently, so `.venv/bin/python src/logo-oneline-arc.py </dev/null`
+still reproduces the committed deliverable byte for byte.
+
+The file name is a bare stem and always lands in `dist/`. Directory components and a
+trailing `.svg` are stripped, so the output cannot escape into the rest of the repo.
 
 PNG rendering shells out to `rsvg-convert` and defaults to `$TMPDIR/zelf-logo`, outside
 the repo, because renders must never be committed.
 
-This is the repo's first generated asset. `CLAUDE.md` says "no build step" — accepted as
-changed, deliberately, for this file only.
+This is the repo's first generated asset, and the only file with a dependency. `CLAUDE.md`
+rule 6 has been amended to record the exception rather than left contradicting the code.
 
 ## Steps
 
@@ -90,6 +93,15 @@ changed, deliberately, for this file only.
   same handedness as the original, only wider.
 - **Prompts over CLI flags**, on request. Costs scriptability, which the tty fallback
   buys back: no tty means all defaults, so the deliverable still regenerates in a pipe.
+- **`rich` over stdlib prompting**, on request, overriding hard rule 6. Chosen over
+  `questionary` because the ask was "more info per option" and panels carry explanatory
+  text better than arrow-key menus; also the only one of the two in the Arch repos.
+- **Repo `.venv/` over a system package.** System python is PEP 668 externally-managed,
+  so `pip` cannot write to it. A venv needs no sudo and works for anyone who clones,
+  at the cost of running the script as `.venv/bin/python`.
+- **No SVG size prompt.** It was redundant with the radius: natural size is
+  `2 × (radius + stroke/2 + 1)` and the viewBox is geometric, so the file already scales.
+  Added by over-reading an earlier "size" request, removed once challenged.
 
 ## Rejected
 

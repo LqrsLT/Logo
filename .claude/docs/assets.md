@@ -59,34 +59,53 @@ re-exporting and cleaning, not patching in place — see `/export-svg`.
 The only asset in the repo with a build step, and the only one whose geometry is exact.
 Every segment of its path is an **`A` arc** — no Béziers, no straight line, no kinks.
 
-It is an interactive prompt, not a flag-driven script. Run it and press Enter through the
-questions you don't care about:
+It is an interactive prompt, not a flag-driven script. Each option gets a panel saying
+what it actually moves before you're asked for a value. Enter takes the default.
 
 ```bash
-python3 src/logo-oneline-arc.py
+# once
+python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+
+# every time
+.venv/bin/python src/logo-oneline-arc.py
 ```
 
 | Prompt | Default | What it moves |
 | --- | --- | --- |
-| Ring radius | `103` | size of the circle everything hangs off |
-| Ring gap in degrees | `28` | the opening at the lower right |
-| Petal bow off the chord | `22` | how fat the X's lenses are |
-| Stroke width | `6` | line weight |
-| Stroke colour | `#FFFFFF` | any CSS colour |
-| SVG width and height in px | natural | display size; the viewBox stays geometric |
-| SVG output path | `dist/logo-oneline-arc.svg` | where the deliverable lands |
-| Render PNGs too? | `n` | opens three more prompts |
-| PNG directory | `$TMPDIR/zelf-logo` | **leave it outside the repo** |
+| Ring radius | `103` | the circle everything hangs off; scales the whole mark |
+| Ring gap | `28` | degrees of opening at the lower right |
+| Petal bow | `22` | how fat the X's lenses are |
+| Stroke width | `6` | line weight; the viewBox grows with it |
+| Stroke colour | `#FFFFFF` | any CSS colour, or `currentColor` |
+| File name | `logo-oneline-arc` | **name only** — always written into `dist/` |
+| Render PNGs? | `n` | opens three more prompts |
+| PNG directory | `$TMPDIR/zelf-logo` | leave it outside the repo |
 | PNG sizes | `32,64,128,256,512,1024` | comma-separated widths |
 | PNG background | `none` | `none` is transparent |
+
+The file name is a bare stem. Directory components and a trailing `.svg` are stripped, so
+the output cannot escape `dist/`. It then prints the resulting geometry, including the
+derived petal arc radius, so the numbers behind the file are visible.
+
+There is deliberately **no size prompt.** The SVG's `width`/`height` are
+`2 × (radius + stroke/2 + 1)`, fully derived, and the viewBox is geometric — the file
+scales cleanly wherever it is embedded.
 
 PNGs shell out to `rsvg-convert`. They are previews, and G8 says renders do not enter the
 repo — the default directory is deliberately outside it, and `.gitignore` catching `*.png`
 is a backstop, not permission.
 
 Non-interactive runs (no tty: pipes, CI, a hook) take every default silently and write the
-deliverable. So `python3 src/logo-oneline-arc.py </dev/null` regenerates
+deliverable. So `.venv/bin/python src/logo-oneline-arc.py </dev/null` regenerates
 `dist/logo-oneline-arc.svg` byte-identically.
+
+### The dependency
+
+This script is the **only** thing in the repo that needs one. `requirements.txt` pins
+`rich`, used for the prompt panels. System python here is PEP 668 externally-managed, so
+it lives in a repo-local `.venv/` (gitignored) rather than being installed system-wide.
+Everything else — the weave and one-line lineages, `/preview`, `/export-svg` — is still
+`rsvg-convert` + `magick` + `xmllint` + stock `python3`.
 
 It exists because draw.io cannot draw a circle. A `curved=1` edge interpolates quadratic
 Béziers through waypoints, so the two hand-drawn lineages have a lumpy ring, uneven petal
