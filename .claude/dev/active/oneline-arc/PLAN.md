@@ -58,6 +58,11 @@ still reproduces the committed deliverable byte for byte.
 The file name is a bare stem and always lands in `dist/`. Directory components and a
 trailing `.svg` are stripped, so the output cannot escape into the rest of the repo.
 
+Colour input is normalised and validated: hex (3/4/6/8), the CSS named colours,
+`rgb()`/`hsl()` functions, `currentColor`, `none`, `transparent`. A bare `000000` gains
+its `#`; anything unrecognised is rejected rather than written into the `stroke`
+attribute verbatim.
+
 PNG rendering shells out to `rsvg-convert` and defaults to `$TMPDIR/zelf-logo`, outside
 the repo, because renders must never be committed.
 

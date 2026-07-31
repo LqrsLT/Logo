@@ -76,7 +76,7 @@ python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
 | Ring gap | `28` | degrees of opening at the lower right |
 | Petal bow | `22` | how fat the X's lenses are |
 | Stroke width | `6` | line weight; the viewBox grows with it |
-| Stroke colour | `#FFFFFF` | any CSS colour, or `currentColor` |
+| Stroke colour | `#FFFFFF` | validated; bare hex gets its `#` added |
 | File name | `logo-oneline-arc` | **name only** — always written into `dist/` |
 | Render PNGs? | `n` | opens three more prompts |
 | PNG directory | `$TMPDIR/zelf-logo` | leave it outside the repo |
@@ -86,6 +86,12 @@ python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
 The file name is a bare stem. Directory components and a trailing `.svg` are stripped, so
 the output cannot escape `dist/`. It then prints the resulting geometry, including the
 derived petal arc radius, so the numbers behind the file are visible.
+
+**Colour is validated, not taken on trust.** Accepted: hex in 3/4/6/8 digits, the 148 CSS
+named colours, `rgb()`/`rgba()`/`hsl()`/`hsla()`, `currentColor`, `none`, `transparent`.
+A bare hex like `000000` gets its missing `#` added and is echoed back as `#000000` —
+that omission silently produced an unrenderable `stroke="000000"` before. Anything else is
+rejected and re-prompted, which also keeps arbitrary text out of the `stroke` attribute.
 
 There is deliberately **no size prompt.** The SVG's `width`/`height` are
 `2 × (radius + stroke/2 + 1)`, fully derived, and the viewBox is geometric — the file

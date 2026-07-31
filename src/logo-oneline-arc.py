@@ -15,6 +15,7 @@ other two lineages is in `.claude/docs/brand.md`.
 """
 
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -46,6 +47,164 @@ DEFAULT_SAGITTA = 22.0  # how far a petal arc bows off its chord at midpoint
 DEFAULT_STROKE = 6.0
 DEFAULT_COLOR = "#FFFFFF"
 DEFAULT_NAME = "logo-oneline-arc"
+
+# The CSS named colours SVG accepts. Kept as data because the stdlib has no such
+# list and pulling a package in for 148 strings is not worth a second dependency.
+CSS_COLORS = frozenset(
+    [
+        "aliceblue",
+        "antiquewhite",
+        "aqua",
+        "aquamarine",
+        "azure",
+        "beige",
+        "bisque",
+        "black",
+        "blanchedalmond",
+        "blue",
+        "blueviolet",
+        "brown",
+        "burlywood",
+        "cadetblue",
+        "chartreuse",
+        "chocolate",
+        "coral",
+        "cornflowerblue",
+        "cornsilk",
+        "crimson",
+        "cyan",
+        "darkblue",
+        "darkcyan",
+        "darkgoldenrod",
+        "darkgray",
+        "darkgreen",
+        "darkgrey",
+        "darkkhaki",
+        "darkmagenta",
+        "darkolivegreen",
+        "darkorange",
+        "darkorchid",
+        "darkred",
+        "darksalmon",
+        "darkseagreen",
+        "darkslateblue",
+        "darkslategray",
+        "darkslategrey",
+        "darkturquoise",
+        "darkviolet",
+        "deeppink",
+        "deepskyblue",
+        "dimgray",
+        "dimgrey",
+        "dodgerblue",
+        "firebrick",
+        "floralwhite",
+        "forestgreen",
+        "fuchsia",
+        "gainsboro",
+        "ghostwhite",
+        "gold",
+        "goldenrod",
+        "gray",
+        "green",
+        "greenyellow",
+        "grey",
+        "honeydew",
+        "hotpink",
+        "indianred",
+        "indigo",
+        "ivory",
+        "khaki",
+        "lavender",
+        "lavenderblush",
+        "lawngreen",
+        "lemonchiffon",
+        "lightblue",
+        "lightcoral",
+        "lightcyan",
+        "lightgoldenrodyellow",
+        "lightgray",
+        "lightgreen",
+        "lightgrey",
+        "lightpink",
+        "lightsalmon",
+        "lightseagreen",
+        "lightskyblue",
+        "lightslategray",
+        "lightslategrey",
+        "lightsteelblue",
+        "lightyellow",
+        "lime",
+        "limegreen",
+        "linen",
+        "magenta",
+        "maroon",
+        "mediumaquamarine",
+        "mediumblue",
+        "mediumorchid",
+        "mediumpurple",
+        "mediumseagreen",
+        "mediumslateblue",
+        "mediumspringgreen",
+        "mediumturquoise",
+        "mediumvioletred",
+        "midnightblue",
+        "mintcream",
+        "mistyrose",
+        "moccasin",
+        "navajowhite",
+        "navy",
+        "oldlace",
+        "olive",
+        "olivedrab",
+        "orange",
+        "orangered",
+        "orchid",
+        "palegoldenrod",
+        "palegreen",
+        "paleturquoise",
+        "palevioletred",
+        "papayawhip",
+        "peachpuff",
+        "peru",
+        "pink",
+        "plum",
+        "powderblue",
+        "purple",
+        "rebeccapurple",
+        "red",
+        "rosybrown",
+        "royalblue",
+        "saddlebrown",
+        "salmon",
+        "sandybrown",
+        "seagreen",
+        "seashell",
+        "sienna",
+        "silver",
+        "skyblue",
+        "slateblue",
+        "slategray",
+        "slategrey",
+        "snow",
+        "springgreen",
+        "steelblue",
+        "tan",
+        "teal",
+        "thistle",
+        "tomato",
+        "turquoise",
+        "violet",
+        "wheat",
+        "white",
+        "whitesmoke",
+        "yellow",
+        "yellowgreen",
+    ]
+)
+
+HEX_COLOR = re.compile(r"#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})\Z", re.IGNORECASE)
+FUNC_COLOR = re.compile(r"(?:rgb|rgba|hsl|hsla)\(\s*[0-9a-z.,%\s/+-]+\)\Z", re.IGNORECASE)
 DEFAULT_SIZES = "32,64,128,256,512,1024"
 
 console = Console()
@@ -183,6 +342,45 @@ def ask_text(label, blurb, default, hint=""):
     return Prompt.ask("  value", default=default, console=console)
 
 
+def normalise_color(raw):
+    """Return `raw` as a valid SVG paint value, or None if it is not one.
+
+    Bare hex gains the '#' it is missing, which is the mistake everyone makes.
+    """
+    text = raw.strip()
+    if not text:
+        return None
+
+    lowered = text.lower()
+    if lowered == "currentcolor":
+        return "currentColor"
+    if lowered in ("none", "transparent") or lowered in CSS_COLORS:
+        return lowered
+    if FUNC_COLOR.match(text):
+        return text
+
+    candidate = text if text.startswith("#") else f"#{text}"
+    if HEX_COLOR.match(candidate):
+        return "#" + candidate[1:].upper()
+    return None
+
+
+def ask_color(label, blurb, default):
+    """Ask for a colour, re-prompting until it is one SVG will actually render."""
+    if not INTERACTIVE:
+        return default
+    explain(label, blurb, "hex, a CSS name, rgb()/hsl(), currentColor or none")
+    while True:
+        raw = Prompt.ask("  colour", default=default, console=console)
+        color = normalise_color(raw)
+        if color is None:
+            console.print(f"  [red]{raw!r} is not a colour SVG will render")
+            continue
+        if color != raw.strip():
+            console.print(f"  [dim]using {color}")
+        return color
+
+
 def ask_name(label, blurb, default):
     """Ask for a bare file stem. Directories and a trailing .svg are stripped."""
     if not INTERACTIVE:
@@ -271,10 +469,10 @@ def main():
         low=0,
         unit="units",
     )
-    color = ask_text(
+    color = ask_color(
         "Stroke colour",
-        "Any CSS colour. The mark ships white for dark backgrounds. Use currentColor to "
-        "inherit from whatever embeds it.",
+        "The mark ships white for dark backgrounds. A bare hex like 000000 is fine, the "
+        "'#' gets added for you. Use currentColor to inherit from whatever embeds it.",
         DEFAULT_COLOR,
     )
     name = ask_name(
