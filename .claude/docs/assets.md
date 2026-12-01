@@ -1,6 +1,6 @@
 # Asset inventory
 
-Seven files in three folders. Three lineages, three roles: **source** (edit here),
+Eight files in three folders. Three lineages, three roles: **source** (edit here),
 **deliverable** (ship this), **experiment** (neither yet).
 
 | File | Lineage | Role | Structure | Stroke |
@@ -11,6 +11,7 @@ Seven files in three folders. Three lineages, three roles: **source** (edit here
 | `dist/logo-oneline.svg` | one-line | deliverable **(clean)** | 1 `<path>` | `#FFFFFF`, 6 |
 | `src/logo-oneline-arc.py` | arc | source **(generator)** | python3, 6 parameters | `#FFFFFF`, 6 |
 | `dist/logo-oneline-arc.svg` | arc | deliverable **(clean, generated)** | 1 `<path>`, 9 `A` commands | `#FFFFFF`, 6 |
+| `dist/logo-oneline-arc-tile.svg` | arc | deliverable **(clean, favicon)** | 1 `<rect>` + 1 `<path>` | `#e8e8ea` on `#0b0b10`, 18 |
 | `experiments/logo-oneline-round.drawio` | one-line | experiment | 1 stencil vertex | `#000000`, 6 |
 
 ## Which one to touch
@@ -120,6 +121,22 @@ used to be. None of that is fixable by moving waypoints.
 
 Shipped gap is 28°, noticeably wider than the ~10° the other lineages carry.
 
+### `dist/logo-oneline-arc-tile.svg` — the favicon
+
+The larstokkie.com favicon, added 2026-12-01. The arc path at ring 100, gap 28, bow 22
+(the size the site's own logo uses), stroked `#e8e8ea` at 18 on a 240 unit `#0b0b10`
+square with corner radius 52. The tile is what makes it show on both light and dark
+tab bars; a bare white or black mark disappears on one of them.
+
+Stroke 18 came from a ladder of 14 to 32 rendered at 16, 32 and 48 px: heavier fills
+the lenses in at 16 and blobs the petals at 32. The site rasterises it to a 16/32/48
+`favicon.ico` and a 180 px apple-touch-icon; those rasters live in the Portfolio repo,
+not here. It is also the README image, since it is the one file in `dist/` that shows
+on GitHub's light theme.
+
+Hand-written from generator output, not generated. Regenerate the path with
+`build(100, 28, 22, ...)` if the arc geometry ever changes.
+
 ### `experiments/logo-oneline-round.drawio` — the stencil experiment
 
 The same one-line geometry re-encoded as a `shape=stencil(...)` vertex: one resizable
@@ -137,5 +154,5 @@ with the `drawio` skill's codec if you need to read it.
 
 ## What does not exist yet
 
-No PNG exports, no favicon, no light-background variant, no wordmark, no `currentColor`
-icon. Rendered PNGs are previews only and must stay out of the repo.
+No PNG exports, no light-background variant of the bare mark, no wordmark, no
+`currentColor` icon. The favicon exists as `dist/logo-oneline-arc-tile.svg`. Rendered PNGs are previews only and must stay out of the repo.

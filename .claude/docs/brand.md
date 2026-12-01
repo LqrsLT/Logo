@@ -98,7 +98,8 @@ waypoints go. This lineage is generated, and there is no `.drawio` for it.
 
 The mark is monochrome. Every current file strokes `#FFFFFF`, i.e. it is drawn to sit on
 a dark background. There is no light-background variant yet, and no `currentColor`
-version.
+version. The one exception is the favicon tile, which strokes `#e8e8ea` on its own `#0b0b10`
+square so it carries its background with it.
 
 `dist/logo-weave.svg` additionally carries draw.io's `light-dark()` theme hack, which
 silently inverts the stroke to near-black under a dark OS theme. That is an export
@@ -114,5 +115,9 @@ These are genuinely undecided. Don't resolve them unilaterally.
 - **Does it hold at favicon size?** No. The arc version was rendered at 16 px and the
   centre lens muds into a blob, as predicted. 32 px is the floor for all three lineages.
   A favicon needs a simplified mark, not a tuning pass.
+  Tried anyway for the larstokkie.com favicon, 2026-12-01: at ring 100 and stroke 18 on
+  a dark tile the arc mark still reads as a ring with an X at 16 px, muddy in the
+  centre. Heavier strokes fill the lenses in. Shipped as
+  `dist/logo-oneline-arc-tile.svg`. Whether a simplified mark is needed stays open.
 - **Wordmark.** There is none. The mark is standalone.
 - **Clear space and minimum size.** Undefined.
