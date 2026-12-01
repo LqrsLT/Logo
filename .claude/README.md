@@ -44,7 +44,7 @@ at it.
 ## Working here
 
 1. Read `docs/brand.md` — the mark has deliberate quirks that look like mistakes.
-2. Read `docs/assets.md` — five files, two lineages, and only one of them is clean.
+2. Read `docs/assets.md` — which file is which, and which ones are clean.
 3. Geometry changes go in the `.drawio`. SVGs are derived.
 4. Render and look before claiming anything works.
 
