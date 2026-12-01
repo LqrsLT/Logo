@@ -15,18 +15,15 @@ Do commit. Don't wait to be asked.
 - No emojis.
 - No `Co-Authored-By` trailer. Never attribute the commit to Claude, anywhere.
 
-## G3. Never push
+## G3. Push to `main`
 
-Never run `git push`. Commits stay local. The user pushes.
+Lars lets Claude push here (2026-12-01). Commit on `main`, then `git push`. Never
+force push: `main` is protected against it.
 
-## G4. You may open PRs, but never push
+## G4. No PRs needed
 
-You may create pull requests with `gh pr create` when work is ready for review. This does
-not loosen G3: the human pushes the branch, you open the PR from the already-pushed
-branch. PR bodies follow the same hygiene as commits — no emojis, no Claude attribution,
-no "Generated with" footer.
-
-The human reviews and merges. Don't merge PRs yourself.
+Work lands on `main` directly. If a PR is ever opened, its body follows the same hygiene
+as commits: no emojis, no Claude attribution, no "Generated with" footer.
 
 ## G5. Diffs
 
@@ -37,8 +34,9 @@ tell you what changed visually. Pair every geometry diff with a render (`/previe
 
 ## G6. Branching
 
-Default branch here is `master`. Branch off it for anything exploratory — a new variant,
-a restyle, a weave experiment. Trunk keeps the marks that are actually in use.
+Default branch here is `main`, and work happens on it. No feature branches. `main` keeps
+the marks that are actually in use; an experiment that is not ready goes in
+`experiments/`, not on a branch.
 
 ## G7. Say what changed visually
 

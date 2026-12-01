@@ -10,13 +10,14 @@ anything before reading it.
 
 ## Quick context
 
-- **Files:** seven, split by role. `src/` is what you edit, `dist/` is what ships,
+- **Files:** eight, split by role. `src/` is what you edit, `dist/` is what ships,
   `experiments/` is neither yet. `.claude/docs/assets.md` says which one is canonical for
   what. There is no test suite. One asset is generated; everything else is hand-drawn.
 
   ```
   src/          logo-weave.drawio, logo-oneline.drawio, logo-oneline-arc.py
-  dist/         logo-weave.svg, logo-oneline.svg, logo-oneline-arc.svg
+  dist/         logo-weave.svg, logo-oneline.svg, logo-oneline-arc.svg,
+                logo-oneline-arc-tile.svg
   experiments/  logo-oneline-round.drawio
   ```
 
@@ -74,8 +75,8 @@ anything before reading it.
    `.claude/dev/active/<slug>/PLAN.md` before work starts, so it's reviewable in an
    editor rather than trapped in chat. Lifecycle in `.claude/dev/README.md`.
 8. **Git.** Small commits, one-line Conventional Commits subject, no scope parentheses, no
-   emoji, no Claude attribution. Never push — the human pushes. Full policy in
-   `.claude/rules/git.md`.
+   emoji, no Claude attribution. Work on `main` and push it, no feature branches.
+   Full policy in `.claude/rules/git.md`.
 
 ## Previews are throwaway
 
